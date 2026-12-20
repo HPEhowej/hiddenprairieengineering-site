@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Plan Room | Hidden Prairie Engineering</title>
+  <meta name="description" content="Register as a plan holder to receive bidding documents and project notices from Hidden Prairie Engineering.">
+  <style>
+    :root {
+      --green-dark: #2e4a27;
+      --green-mid: #355e3b;
+      --green-footer: #243c1e;
+      --green-light: #e8f1ea;
+      --accent: #c4a484;
+      --text-main: #1f2933;
+      --text-muted: #596572;
+      --card-bg: #ffffff;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f6f7f5;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* NAVIGATION */
+
+    .site-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8e0;
+      padding: 0 1.5rem;
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .logo img {
+      height: 44px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-mid);
+    }
+
+    /* HERO */
+
+    .hero {
+      background: linear-gradient(135deg, #edf3ec 0%, #f8f9f6 100%);
+      padding: 5.5rem 1.5rem 5rem;
+      border-bottom: 3px solid var(--green-dark);
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      color: var(--green-mid);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: var(--green-dark);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      margin: 0 0 1.5rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 720px;
+      margin: 0 0 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--green-dark);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-mid);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--green-dark);
+      color: var(--green-dark);
+    }
+
+    .btn-secondary:hover {
+      background: var(--green-light);
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-heading {
+      margin-bottom: 2rem;
+    }
+
+    .section-heading h2 {
+      color: var(--green-dark);
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      line-height: 1.25;
+      margin: 0 0 0.7rem;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 700px;
+    }
+
+    .section-rule {
+      width: 55px;
+      height: 3px;
+      background: var(--accent);
+      margin: 1rem 0;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: #ffffff;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      background: #f8faf7;
+      border: 1px solid #e0e8df;
+      border-top: 4px solid var(--green-mid);
+      border-radius: 8px;
+      padding: 1.8rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+
+    .service-number {
+      color: #7c9277;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .service-card h3 {
+      color: var(--green-dark);
+      font-size: 1.2rem;
+      margin: 1rem 0 0.7rem;
+      line-height: 1.35;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* ABOUT */
+
+    .about {
+      background: #f0f4ef;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin: 0 0 1.2rem;
+    }
+
+    .about-panel {
+      background: #ffffff;
+      border-left: 4px solid var(--green-mid);
+      padding: 2rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .about-panel h3 {
+      color: var(--green-dark);
+      margin: 0 0 1.2rem;
+    }
+
+    .about-panel ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .about-panel li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #e8ece7;
+      font-size: 0.94rem;
+    }
+
+    .about-panel li:last-child {
+      border-bottom: none;
+    }
+
+    /* PROJECT SUPPORT */
+
+    .project-support {
+      background: #ffffff;
+    }
+
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .capability {
+      border: 1px solid #e2e8e0;
+      border-radius: 6px;
+      padding: 1.1rem 1.3rem;
+      font-weight: 500;
+      color: var(--green-dark);
+      background: #fafbf9;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      background: var(--green-dark);
+      color: #ffffff;
+      text-align: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .contact-section h2 {
+      font-size: 2rem;
+      margin: 0 0 1rem;
+    }
+
+    .contact-section p {
+      color: #dce9d9;
+      max-width: 620px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .contact-section .btn {
+      background: #ffffff;
+      color: var(--green-dark);
+    }
+
+    .contact-section .btn:hover {
+      background: var(--green-light);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      background: var(--green-footer);
+      color: #d3e4d1;
+      padding: 3rem 1.5rem 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.4fr;
+      gap: 2rem;
+    }
+
+    .footer-brand img {
+      max-height: 100px;
+      width: auto;
+      margin: 0 auto 0.7rem;
+    }
+
+    .footer-brand p {
+      text-align: center;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-heading {
+      color: #ffffff;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-link,
+    .footer-text {
+      font-size: 0.9rem;
+      margin: 0.4rem 0;
+    }
+
+    .footer-link a:hover,
+    .footer-contact a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-contact {
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-contact p {
+      margin: 0.4rem 0 1rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .plan-room-hero { padding: 4.5rem 1.5rem 3.5rem; }
+    .plan-room-hero h1 { margin-bottom: 1rem; }
+    .plan-room-hero .hero-actions { margin-bottom: 0.75rem; }
+    .plan-room-note { color: var(--text-muted); font-size: 0.9rem; }
+    .registration-note { margin-top: 2rem; }
+    .registration-note p { margin: 0 0 0.8rem; color: var(--text-muted); }
+    .registration-note p:last-child { margin-bottom: 0; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .nav-links a[aria-current="page"] { color: var(--green-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
+
+    /* MOBILE */
+
+    @media (max-width: 900px) {
+      .service-grid,
+      .capability-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 0.8rem 1.2rem;
+      }
+
+      .hero {
+        padding: 3.5rem 1.2rem;
+      }
+
+      section {
+        padding: 3rem 1.2rem;
+      }
+
+      .service-grid,
+      .capability-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="nav">
+      <a class="logo" href="index.html">
+        <img src="img/Logo Main.png" alt="Hidden Prairie Engineering logo">
+        <span>Hidden Prairie Engineering</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#projects">Project Support</a>
+        <a href="plan-room.html" aria-current="page">Plan Room</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero plan-room-hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Online Plan Room</h1>
+          <p>Contractors, subcontractors, suppliers, and other interested parties can register to receive plans, specifications, and bidding documents electronically at no cost.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=x4zjU5q7A0epGL9C2cd4FlmsQ6wgYSxPvDexsd4URENUQzBFQ0c4MzcwVTY4N0pMU1hSOVZKT09aOC4u">Register as a Plan Holder</a>
+          </div>
+          <div class="plan-room-note">Registration is completed through Microsoft Forms.</div>
+        </div>
+      </div>
+    </section>
+    <section class="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>How It Works</h2>
+          <div class="section-rule"></div>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <h3>1. Register</h3>
+            <p>Complete the plan holder registration form and select one or more projects for which you would like to receive bidding documents. Please provide a valid email address.</p>
+          </article>
+          <article class="service-card">
+            <h3>2. Access Bid Documents</h3>
+            <p>After registration, you will receive a confirmation email. Once the documents are available, a separate email will provide links to the project plans, specifications, and other bidding documents.</p>
+          </article>
+          <article class="service-card">
+            <h3>3. Stay Informed</h3>
+            <p>Registered plan holders receive applicable project notifications by email, including addenda, changes to the letting date, and bid reminders as available. Please check your spam or junk folder if you do not receive an expected email.</p>
+          </article>
+        </div>
+        <div class="about-panel registration-note">
+          <h3>Register for Additional Projects</h3>
+          <p>You may submit the registration form more than once. Simply return to the Plan Room and complete the form again whenever you wish to request additional plan sets or register for another project.</p>
+          <p>You may also choose to receive email notifications about future Hidden Prairie Engineering bidding opportunities.</p>
+        </div>
+      </div>
+    </section>
+    <section class="contact-section">
+      <div class="container">
+        <h2>Questions About the Plan Room?</h2>
+        <p>If you need assistance registering or accessing bidding documents, please contact Hidden Prairie Engineering.</p>
+        <a class="btn" href="mailto:howej@hiddenprairieengineering.com">Contact Hidden Prairie Engineering</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <img src="img/Logo Main White.png" alt="Hidden Prairie Engineering logo">
+          <p>Practical by design.</p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Quick Links</div>
+          <p class="footer-link"><a href="index.html#home">Home</a></p>
+          <p class="footer-link"><a href="about.html">About</a></p>
+          <p class="footer-link"><a href="index.html#services">Services</a></p>
+          <p class="footer-link"><a href="index.html#projects">Project Support</a></p>
+          <p class="footer-link"><a href="plan-room.html">Plan Room</a></p>
+          <p class="footer-link"><a href="index.html#contact">Contact</a></p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Services</div>
+          <p class="footer-text">Roadway Design</p>
+          <p class="footer-text">Stormwater &amp; Utilities</p>
+          <p class="footer-text">Planning &amp; Funding</p>
+          <p class="footer-text">Construction Support</p>
+          <p class="footer-text">Plan Reviews &amp; Permitting</p>
+        </div>
+
+        <div class="footer-contact">
+          <div class="footer-heading">Contact</div>
+
+          <p>
+            13386 Hidden Prairie Drive<br>
+            Burlington, Iowa 52601
+          </p>
+
+          <p>
+            <a href="mailto:howej@hiddenprairieengineering.com">
+              howej@hiddenprairieengineering.com
+            </a>
+          </p>
+
+          <p>
+            Jesse Howe, PE<br>
+            Principal Engineer
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Hidden Prairie Engineering, PLLC. All rights reserved.</span>
+        <span>Burlington, Iowa | Licensed Professional Engineer</span>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>
