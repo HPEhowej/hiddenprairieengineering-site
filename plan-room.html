@@ -410,6 +410,21 @@
     .registration-note { margin-top: 2rem; }
     .registration-note p { margin: 0 0 0.8rem; color: var(--text-muted); }
     .registration-note p:last-child { margin-bottom: 0; }
+    .plan-room-projects { background: #ffffff; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+    .project-card h3 { margin-top: 0; }
+    .project-card dl { margin: 1rem 0 0; }
+    .project-card dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding-top: 0.65rem; }
+    .project-card dt { color: var(--green-dark); font-weight: 600; }
+    .project-card dd { margin: 0; color: var(--text-muted); }
+    .project-registration { margin-top: 1.5rem; }
+    .plan-room-help { background: #f0f4ef; }
+    .plan-room-help ol { margin: 0 0 1.25rem; padding-left: 1.4rem; color: var(--text-muted); }
+    .plan-room-help li { margin-bottom: 0.65rem; padding-left: 0.25rem; }
+    .plan-room-help p, .plan-room-privacy p { max-width: 800px; color: var(--text-muted); }
+    .plan-room-privacy { background: #ffffff; }
+    .plan-room-note a, .plan-room-help a:not(.btn), .plan-room-privacy a, .service-card p a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+    .plan-room-section-link { scroll-margin-top: 1rem; }
     a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     .nav-links a[aria-current="page"] { color: var(--green-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
 
@@ -451,6 +466,7 @@
 
       .service-grid,
       .capability-grid,
+      .project-grid,
       .footer-grid {
         grid-template-columns: 1fr;
       }
@@ -486,8 +502,38 @@
           <p>Contractors, subcontractors, suppliers, and other interested parties can register to receive plans, specifications, and bidding documents electronically at no cost.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=x4zjU5q7A0epGL9C2cd4FlmsQ6wgYSxPvDexsd4URENUQzBFQ0c4MzcwVTY4N0pMU1hSOVZKT09aOC4u">Register as a Plan Holder</a>
+            <a class="btn btn-secondary" href="#projects">View Projects</a>
           </div>
-          <div class="plan-room-note">Registration is completed through Microsoft Forms.</div>
+          <div class="plan-room-note">Registration is completed through Microsoft Forms. <a href="#plan-room-privacy">Plan Room privacy notice</a>.</div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="plan-room-projects plan-room-section-link" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="projects-heading">Projects</h2>
+          <div class="section-rule"></div>
+          <p>Select one or both projects in the registration form to receive the corresponding bidding documents and notices. Bid documents are provided by email when available.</p>
+        </div>
+        <!-- Update these public project listings when the registration choices or published letting information changes. -->
+        <div class="project-grid">
+          <article class="service-card project-card">
+            <h3>West Burlington Trailhead Bioretention Cell</h3>
+            <dl>
+              <div><dt>Owner</dt><dd>City of West Burlington</dd></div>
+              <div><dt>Bid opening</dt><dd>To be announced</dd></div>
+            </dl>
+          </article>
+          <article class="service-card project-card">
+            <h3>West Burlington Trailhead Parking</h3>
+            <dl>
+              <div><dt>Owner</dt><dd>City of West Burlington</dd></div>
+              <div><dt>Bid opening</dt><dd>To be announced</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="project-registration">
+          <a class="btn btn-primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=x4zjU5q7A0epGL9C2cd4FlmsQ6wgYSxPvDexsd4URENUQzBFQ0c4MzcwVTY4N0pMU1hSOVZKT09aOC4u">Register for Projects</a>
         </div>
       </div>
     </section>
@@ -504,11 +550,11 @@
           </article>
           <article class="service-card">
             <h3>2. Access Bid Documents</h3>
-            <p>After registration, you will receive a confirmation email. Once the documents are available, a separate email will provide links to the project plans, specifications, and other bidding documents.</p>
+            <p>After registration, you will receive a confirmation email. Once the documents are available, a separate email will provide links to the project plans, specifications, and other bidding documents. <a href="#email-help">Missing a confirmation email?</a></p>
           </article>
           <article class="service-card">
             <h3>3. Stay Informed</h3>
-            <p>Registered plan holders receive applicable project notifications by email, including addenda, changes to the letting date, and bid reminders as available. Please check your spam or junk folder if you do not receive an expected email.</p>
+            <p>Registered plan holders receive applicable project notifications by email, including addenda, changes to the letting date, and bid reminders as available.</p>
           </article>
         </div>
         <div class="about-panel registration-note">
@@ -516,6 +562,34 @@
           <p>You may submit the registration form more than once. Simply return to the Plan Room and complete the form again whenever you wish to request additional plan sets or register for another project.</p>
           <p>You may also choose to receive email notifications about future Hidden Prairie Engineering bidding opportunities.</p>
         </div>
+      </div>
+    </section>
+    <section id="email-help" class="plan-room-help plan-room-section-link" aria-labelledby="email-help-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="email-help-heading">Didn't Receive a Confirmation Email?</h2>
+          <div class="section-rule"></div>
+          <p>If you submitted the registration form and have not received a confirmation email within 15 minutes:</p>
+        </div>
+        <ol>
+          <li>Check your spam, junk, and other filtered inbox folders. Search for Hidden Prairie Engineering or hiddenprairieengineering.com.</li>
+          <li>Make sure the email address entered on the registration form is correct. If your company filters external messages, ask your email administrator to check its quarantine.</li>
+          <li>If the message is still missing, contact <a href="mailto:howej@hiddenprairieengineering.com?subject=Plan%20Room%20Registration%20Assistance">howej@hiddenprairieengineering.com</a>. Include your name, company, the email address used to register, the project(s) selected, and approximately when you submitted the form.</li>
+        </ol>
+        <p>We can help verify your registration and arrange access to the bidding documents. You do not need to submit the same registration again unless the original submission was unsuccessful or HPE requests it.</p>
+        <p>The confirmation email and the email containing bid document links are separate messages. Document links are sent when the documents are available.</p>
+      </div>
+    </section>
+    <section id="plan-room-privacy" class="plan-room-privacy plan-room-section-link" aria-labelledby="privacy-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="privacy-heading">Plan Room Privacy Notice</h2>
+          <div class="section-rule"></div>
+        </div>
+        <p>Hidden Prairie Engineering uses information submitted through plan holder registration to process requests for bidding documents, maintain project-specific plan holder lists, and send notices related to the projects you select.</p>
+        <p>Business contact information may be included in a downloadable project-specific plan holder list shared with other interested parties. Please use business contact information rather than personal contact information where practical.</p>
+        <p>You can separately choose to receive notices about future HPE bidding opportunities. This preference is optional and does not register you for future projects or change the notices you receive for projects you have already selected.</p>
+        <p>For questions about your registration information, corrections, or notification preferences, contact <a href="mailto:howej@hiddenprairieengineering.com">howej@hiddenprairieengineering.com</a>.</p>
       </div>
     </section>
     <section class="contact-section">
@@ -543,6 +617,8 @@
           <p class="footer-link"><a href="index.html#services">Services</a></p>
           <p class="footer-link"><a href="index.html#projects">Project Support</a></p>
           <p class="footer-link"><a href="plan-room.html">Plan Room</a></p>
+          <p class="footer-link"><a href="#email-help">Plan Room Email Help</a></p>
+          <p class="footer-link"><a href="#plan-room-privacy">Plan Room Privacy Notice</a></p>
           <p class="footer-link"><a href="index.html#contact">Contact</a></p>
         </div>
 
