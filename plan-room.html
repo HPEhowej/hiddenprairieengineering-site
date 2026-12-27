@@ -2,17 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5EZ66W4JTW"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-5EZ66W4JTW', {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
-    });
-  </script>
+  <!-- HPE analytics preference must load before any tracking tags -->
+  <script src="/hpe-analytics.js"></script>
+  <script>window.gtag = window.gtag || function() {};</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Online Plan Room | Hidden Prairie Engineering</title>
   <meta name="description" content="Register as a plan holder to receive bidding documents and project notices from Hidden Prairie Engineering.">
@@ -670,7 +662,7 @@
       </div>
 
     </div>
-    <p style="text-align:center;font-size:0.85rem">We use Google Analytics cookies to measure site traffic and page interactions. <a style="color:inherit;text-decoration:underline" href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a></p>
+    <p style="text-align:center;font-size:0.85rem">We use Google Analytics cookies to measure site traffic and page interactions unless excluded by your browser preference. <a style="color:inherit;text-decoration:underline" href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a> · <a style="color:inherit;text-decoration:underline" href="/analytics-preferences.html">Analytics preferences</a></p>
     <p style="text-align:center;font-size:0.85rem">Optional Microsoft Clarity records masked site interactions only when allowed. <button id="hpe-clarity-settings" type="button" style="font:inherit;color:inherit;background:none;border:0;padding:4px;text-decoration:underline;cursor:pointer">Clarity preferences</button></p>
   </footer>
   <script defer src="/hpe-clarity.js"></script>
