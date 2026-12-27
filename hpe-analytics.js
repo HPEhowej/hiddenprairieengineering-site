@@ -34,7 +34,7 @@
   const explicit = valid(requested);
   const mode = explicit ? requested : (stored() || 'normal');
   const persisted = explicit ? save(mode) : stored() === mode;
-  if (explicit && !preferencePage) {
+  if (explicit && !preferencePage && persisted) {
     url.searchParams.delete('hpe-analytics');
     try { history.replaceState(null,'',url.pathname+url.search+url.hash); } catch (_) {}
   }
