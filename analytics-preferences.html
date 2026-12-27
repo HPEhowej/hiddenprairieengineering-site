@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Analytics Preferences | Hidden Prairie Engineering</title>
+<script src="/hpe-analytics.js" data-preferences></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:#f6f7f5;color:#243127}header{background:#2e4a27;color:#fff;padding:20px max(20px,calc((100% - 680px)/2));font-weight:700}main{max-width:680px;margin:38px auto;padding:22px}h1{font-size:1.8rem;line-height:1.2;margin:0 0 12px}.panel{background:white;border:1px solid #d6e1d5;border-radius:10px;padding:22px;margin:22px 0}.status{font-weight:700;color:#2e4a27;font-size:1.2rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}a.action{color:#fff;background:#355e3b;text-decoration:none;padding:12px 16px;border-radius:6px;font-weight:600;border:1px solid #355e3b}a.secondary{background:#fff;color:#355e3b}a:focus-visible{outline:3px solid #c4a484;outline-offset:3px}small{color:#596572}a{color:#355e3b}footer{margin-top:30px;color:#596572;font-size:.9rem}</style>
+</head>
+<body>
+<header>Hidden Prairie Engineering</header>
+<main>
+<h1>Website analytics preferences</h1>
+<p>Use this page on your own HPE devices or in a dedicated testing browser. Your choice changes analytics only, never access to the website or Plan Room.</p>
+<div class="panel" role="status">
+<div class="status" id="mode-status">Checking this browser...</div>
+<p id="mode-detail">This preferences page itself does not collect analytics.</p>
+<noscript><p>JavaScript is required to save this preference. No analytics run on this page.</p></noscript>
+</div>
+<div class="actions">
+<a class="action" href="/analytics-preferences.html?hpe-analytics=internal">Exclude my browser</a>
+<a class="action secondary" href="/analytics-preferences.html?hpe-analytics=test">Enable testing mode</a>
+<a class="action secondary" href="/analytics-preferences.html?hpe-analytics=normal">Restore normal tracking</a>
+</div>
+<p><a href="/">Continue to HPE website</a> · <a href="/plan-room.html">Go to Plan Room</a></p>
+<footer>Preferences are stored in this browser using local storage and a first-party preference cookie. Repeat on each browser or profile, and after clearing site data. For public visitors, Microsoft Clarity remains optional.</footer>
+</main>
+<script>
+(function(){
+  const state=window.HPEAnalytics;
+  const status=document.getElementById('mode-status'), detail=document.getElementById('mode-detail');
+  if(!state){status.textContent='Preference could not be confirmed';detail.textContent='Reload this page before visiting the website.';return;}
+  if(state.mode==='normal'){status.textContent='Normal analytics mode';detail.textContent='Google Analytics operates normally; Microsoft Clarity only starts if you consent.';}
+  else{status.textContent=(state.mode==='internal'?'Internal mode':'Testing mode')+' — analytics excluded';detail.textContent=state.persisted?'Saved on this browser. Google Analytics and Microsoft Clarity will not load on HPE public pages. Reload any already-open HPE tabs.':'Your browser did not save the preference. Keep using an explicit exclusion link on each page or enable site storage.';}
+})();
+</script>
+</body>
+</html>
