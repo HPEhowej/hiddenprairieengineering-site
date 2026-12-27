@@ -8,6 +8,11 @@
   const project = 'zzelglvn27';
   const settings = document.getElementById('hpe-clarity-settings');
   if (!settings) return;
+  if (!window.HPEAnalytics || window.HPEAnalytics.excluded) {
+    settings.textContent = 'Clarity disabled for this browser';
+    settings.disabled = true;
+    return;
+  }
   let choice = null;
   let started = false;
   try { choice = localStorage.getItem(key); } catch (_) {}
